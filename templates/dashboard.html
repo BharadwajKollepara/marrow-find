@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ username }}</h2>
+    
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload & Classify</button>
+    </form>
+
+    <form action="{{ url_for('batch_upload') }}" method="post">
+        <input type="text" name="input_dir" placeholder="Enter input directory">
+        <button type="submit">Batch Process</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload History{% endblock %}
+
+{% block content %}
+    <h2>Your Upload History</h2>
+    <table>
+        <tr>
+            <th>Filename</th>
+            <th>Prediction</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for entry in history %}
+        <tr>
+            <td>{{ entry.filename }}</td>
+            <td>{{ entry.prediction }}</td>
+            <td>{{ entry.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
